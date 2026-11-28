@@ -33,11 +33,11 @@ Obtain the dataset from the [official Sen1Floods11 repository](https://github.co
 
 The notebooks are designed for Kaggle, Google Colab, or a local Jupyter environment with GPU support.
 
-1. Create a Python environment with GPU-enabled PyTorch.
-2. Install the required notebook dependencies.
-3. Download and configure Sen1Floods11.
-4. Mount or place the data at the paths specified by the notebooks.
-5. Run each notebook from the first cell to the final cell.
+1. Use a GPU-enabled Python environment and install the required notebook dependencies.
+2. Download Sen1Floods11 and update the data paths in the notebooks for your environment.
+3. Run `01_unet_training.ipynb` to generate the U-Net results and event-selection files.
+4. Make `results_loeo.csv` and `picks_loeo.json` available to `02_terramind_training.ipynb` as an input dataset.
+5. Run `02_terramind_training.ipynb`. A GPU and internet access are required to download TerraMind weights.
 
 Core dependencies include:
 
@@ -55,7 +55,7 @@ Exact package versions may vary according to the execution environment.
 | Model | Mean held-out IoU |
 |---|---:|
 | Tuned U-Net | 0.548 |
-| Untuned U-Net | 0.535 |
+| All-events U-Net baseline (VV + VH) | 0.539 |
 | TerraMind-base | 0.559 |
 
 The difference between the tuned U-Net and TerraMind-base was -0.011 IoU (95% CI: -0.046 to 0.024). Performance differences were not statistically significant under the 11-event protocol. The arid flood events Pakistan and Somalia remained challenging for all models.
